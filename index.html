@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onkar 🥰 Gauri · Civil Engineering Exam</title>
+  <style>
+    /* ---------- GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9e7f0 0%, #f0defa 40%, #d9e6ff 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1e1a2e;
+    }
+
+    /* ---------- FLOATING HEARTS (performance-friendly) ---------- */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hearts span {
+      position: absolute;
+      display: block;
+      font-size: 24px;
+      animation: floatHeart 12s linear infinite;
+      opacity: 0.2;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) scale(0.6);
+        opacity: 0.1;
+      }
+
+      100% {
+        transform: translateY(-20vh) scale(1.2);
+        opacity: 0.3;
+      }
+    }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 60px;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 12px 35px rgba(180, 130, 200, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      margin-bottom: 30px;
+      z-index: 5;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #d63c6a, #a64d9e, #3b6dc9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: heartbeat 2s infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      40% {
+        transform: scale(1.06);
+      }
+    }
+
+    .nav-hearts {
+      display: flex;
+      gap: 8px;
+      font-size: 1.6rem;
+    }
+
+    .nav-hearts span {
+      animation: floatUp 3s infinite;
+      display: inline-block;
+    }
+
+    .nav-hearts span:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .nav-hearts span:nth-child(3) {
+      animation-delay: 1s;
+    }
+
+    @keyframes floatUp {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* ---------- MAIN CONTAINER ---------- */
+    .app {
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      z-index: 4;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(135deg, #b33b7a, #6a4c9c, #2a6bb0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 10px 0 6px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.25rem;
+      color: #4d3e6b;
+      margin-bottom: 35px;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    /* ---------- CARDS ---------- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 45px;
+    }
+
+    .exam-card {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 32px;
+      padding: 28px 20px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 12px 30px rgba(150, 120, 180, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 40px rgba(150, 100, 180, 0.35);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .exam-card h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #31234b;
+    }
+
+    .exam-card .topic {
+      font-size: 0.95rem;
+      color: #4f3e6e;
+      margin-bottom: 14px;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .exam-card .meta {
+      font-size: 0.9rem;
+      background: rgba(210, 180, 240, 0.4);
+      padding: 8px 18px;
+      border-radius: 40px;
+      color: #2e1f4a;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #c4458e, #8b5cb0, #4a7ac9);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(160, 100, 200, 0.4);
+      letter-spacing: 0.4px;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 28px rgba(160, 80, 200, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.6);
+      color: #3a2a5a;
+      box-shadow: 0 6px 16px rgba(150, 120, 180, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ---------- NOTES SECTION ---------- */
+    .notes-section {
+      margin: 40px 0 30px;
+    }
+
+    .notes-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #2e1d4a;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion-item {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+      transition: 0.2s;
+    }
+
+    .accordion-header {
+      padding: 18px 24px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2a1a46;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .accordion-header:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .accordion-content.open {
+      max-height: 2000px;
+      padding: 18px 24px 24px;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-list li {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: #1f1830;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .topic-list li::before {
+      content: "❤️";
+      position: absolute;
+      left: 0;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .topic-list strong {
+      color: #4b2e6b;
+    }
+
+    /* ---------- EXAM INTERFACE ---------- */
+    .exam-screen {
+      display: none;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 40px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 20px 40px rgba(130, 100, 170, 0.25);
+      margin-top: 10px;
+    }
+
+    .exam-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .timer {
+      background: rgba(30, 20, 50, 0.8);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 500;
+      color: #2b1d44;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 8px 20px;
+      border-radius: 50px;
+    }
+
+    .question-box {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .q-number {
+      font-size: 1rem;
+      color: #7a5c9e;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #1c142b;
+      margin-bottom: 24px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 14px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+
+    .option:hover {
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateX(6px);
+    }
+
+    .option input[type="radio"] {
+      accent-color: #b34e8a;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .option.selected {
+      background: rgba(220, 180, 250, 0.7);
+      border-color: #b47ed4;
+    }
+
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 24px;
+      max-height: 140px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .palette-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.5);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      color: #2e1b4a;
+    }
+
+    .palette-btn.answered {
+      background: #7fbf9e;
+      color: #fff;
+      border-color: #4f9f7a;
+    }
+
+    .palette-btn.unanswered {
+      background: rgba(255, 240, 240, 0.8);
+    }
+
+    .palette-btn.current {
+      outline: 3px solid #b34e8a;
+      outline-offset: 2px;
+    }
+
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* ---------- RESULT SCREEN ---------- */
+    .result-screen {
+      display: none;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px);
+      border-radius: 40px;
+      padding: 36px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(150, 100, 180, 0.25);
+    }
+
+    .result-emoji {
+      font-size: 4rem;
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.2);
+      }
+
+      80% {
+        transform: scale(1.2);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .result-message {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .score-display {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c4458e, #6a4c9c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .analysis-item {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 22px;
+      padding: 16px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .analysis-item strong {
+      display: block;
+      font-size: 1.4rem;
+      color: #3a2357;
+      margin-top: 6px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    /* ---------- REVIEW ---------- */
+    .review-screen {
+      display: none;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px);
+      border-radius: 40px;
+      padding: 30px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .review-item {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(150, 120, 180, 0.2);
+    }
+
+    .review-item .q-text {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .review-option {
+      padding: 8px 14px;
+      border-radius: 12px;
+      margin: 4px 0;
+    }
+
+    .review-option.correct {
+      background: rgba(120, 220, 160, 0.4);
+      border-left: 4px solid #2e9e6b;
+    }
+
+    .review-option.incorrect {
+      background: rgba(240, 130, 130, 0.3);
+      border-left: 4px solid #d14b4b;
+    }
+
+    .review-option.selected {
+      font-weight: 600;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      .navbar {
+        padding: 12px 18px;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      .exam-card h2 {
+        font-size: 1.2rem;
+      }
+
+      .question-box {
+        padding: 18px;
+      }
+
+      .q-text {
+        font-size: 1.1rem;
+      }
+
+      .option {
+        font-size: 0.95rem;
+        padding: 12px 14px;
+      }
+
+      .exam-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .stats {
+        justify-content: center;
+      }
+
+      .exam-actions {
+        flex-direction: column;
+      }
+
+      .nav-buttons {
+        justify-content: center;
+      }
+    }
+
+    /* celebration confetti */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- floating background hearts -->
+  <div class="hearts" aria-hidden="true">
+    <span style="left: 8%; animation-duration: 14s;">❤️</span>
+    <span style="left: 22%; animation-duration: 18s; font-size: 18px;">💖</span>
+    <span style="left: 45%; animation-duration: 12s;">❤️</span>
+    <span style="left: 65%; animation-duration: 20s; font-size: 20px;">💕</span>
+    <span style="left: 82%; animation-duration: 16s;">❤️</span>
+    <span style="left: 94%; animation-duration: 22s; font-size: 16px;">💗</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Onkar 🥰 Gauri</div>
+    <div class="nav-hearts">
+      <span>❤️</span><span>💖</span><span>❤️</span>
+    </div>
+  </nav>
+
+  <div class="app" id="app">
+    <!-- DASHBOARD -->
+    <div id="dashboard">
+      <h1>Welcome to Our Civil Engineering Examination ❤️</h1>
+      <p class="subtitle">Study Hard, Score More, Make Me Proud!</p>
+
+      <div class="card-grid" id="examCards">
+        <!-- cards injected by JS -->
+      </div>
+
+      <!-- NOTES -->
+      <div class="notes-section">
+        <div class="notes-title">📚 IMPORTANT THINGS TO READ BEFORE EXAMINATION</div>
+        <div class="accordion" id="accordionContainer"></div>
+      </div>
+    </div>
+
+    <!-- EXAM SCREEN -->
+    <div id="examScreen" class="exam-screen">
+      <div class="exam-header">
+        <div class="timer" id="timerDisplay">⏱ 60:00</div>
+        <div class="stats">
+          <span>Total: <strong id="statTotal">50</strong></span>
+          <span>Attempted: <strong id="statAttempted">0</strong></span>
+          <span>Remaining: <strong id="statRemaining">50</strong></span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-number" id="qNumber">Question 1 of 50</div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsContainer"></div>
+      </div>
+
+      <div class="palette" id="palette"></div>
+
+      <div class="exam-actions">
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" id="prevBtn">← Previous</button>
+          <button class="btn btn-secondary" id="nextBtn">Next →</button>
+        </div>
+        <button class="btn" id="submitBtn">Submit Examination</button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="resultScreen" class="result-screen">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <div class="result-message" id="resultMessage"></div>
+      <div class="score-display" id="scoreDisplay"></div>
+      <div class="analysis-grid" id="analysisGrid"></div>
+      <div class="result-actions">
+        <button class="btn btn-secondary" id="reviewBtn">Review Answers</button>
+        <button class="btn btn-secondary" id="retakeBtn">Retake Test</button>
+        <button class="btn" id="returnBtn">Return to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- REVIEW SCREEN -->
+    <div id="reviewScreen" class="review-screen">
+      <h2 style="margin-bottom: 20px; color:#2e1d4a;">📖 Review Answers</h2>
+      <div id="reviewList"></div>
+      <div style="margin-top: 24px; text-align: center;">
+        <button class="btn" id="closeReviewBtn">Back to Results</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. QUESTION BANK (250 UNIT QUESTIONS)
+    // ============================================================
+    const questionBank = {
+      unit1: [],
+      unit2: [],
+      unit3: [],
+      unit4: [],
+      unit5: []
+    };
+
+    // Helper to generate question objects
+    function q(text, opts, ans) { return { question: text, options: opts, answer: ans }; }
+
+    // ---------- UNIT 1 : Softwares in Civil Engineering (50 Q) ----------
+    questionBank.unit1 = [
+      q("Which software is widely used for structural analysis and design of buildings?", ["Build-Master", "HEC-RAS", "STAAD.Pro", "ArcGIS"], 2),
+      q("HEC-RAS is primarily used for:", ["Hydraulic analysis of rivers", "Structural design", "Geographic mapping", "Construction scheduling"], 0),
+      q("Which software is a BIM authoring tool?", ["STAAD.Pro", "RISA-Connection", "Autodesk Revit", "Plaxis 3D"], 2),
+      q("STRAP is known for:", ["Finite element analysis of structures", "Water network design", "Road alignment", "Soil testing"], 0),
+      q("WaterGEMS is used for:", ["Water distribution network modelling", "Structural steel design", "Geotechnical analysis", "Bridge design"], 0),
+      q("ArcGIS is a:", ["Geographic Information System", "Structural analysis tool", "BIM platform", "Pavement design software"], 0),
+      q("Which software is used for connection design in steel structures?", ["RISA-Connection", "HEC-RAS", "WaterGEMS", "MX Road"], 0),
+      q("MIDAS Civil is commonly used for:", ["Bridge and civil structure analysis", "Building energy simulation", "Traffic analysis", "Water quality modelling"], 0),
+      q("BIM stands for:", ["Building Information Modeling", "Basic Integrated Management", "Bridge Infrastructure Method", "Building Inspection Manual"], 0),
+      q("Procore is a:", ["Construction management software", "Structural analysis tool", "GIS software", "Hydraulic modelling tool"], 0),
+      q("Primavera P6 is mainly used for:", ["Project scheduling and management", "Structural design", "Geotechnical analysis", "Hydraulic design"], 0),
+      q("Virtual Reality software in civil engineering helps in:", ["Immersive visualization of projects", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("MX Road is used for:", ["Road and highway design", "Water supply design", "Structural analysis", "Geotechnical investigation"], 0),
+      q("BPMS is related to:", ["Bridge Project Management System", "Building Performance Modelling System", "Both A and B", "None"], 0),
+      q("Plaxis 3D is a:", ["Geotechnical finite element software", "Structural steel design tool", "Hydraulic modelling tool", "BIM viewer"], 0),
+      q("Autodesk Construction Cloud is a:", ["Cloud-based construction management platform", "Structural analysis software", "Hydraulic design tool", "GIS mapping tool"], 0),
+      q("Powerplay is a:", ["Project management and collaboration software", "Structural design tool", "Water network modelling tool", "Geotechnical software"], 0),
+      q("Geo5 is used for:", ["Geotechnical engineering analysis", "Structural steel design", "Hydraulic design", "Road design"], 0),
+      q("Which software is best suited for water distribution network analysis?", ["WaterGEMS", "STAAD.Pro", "MIDAS", "RISA"], 0),
+      q("A major merit of soft computing in civil engineering is:", ["Handling uncertainty and imprecision", "Exact deterministic results", "Eliminating all errors", "No need for data"], 0),
+      q("A demerit of soft computing is:", ["Lack of transparency (black box)", "Too expensive", "Cannot handle complex problems", "Requires no training"], 0),
+      q("Which software is used for flood modelling?", ["HEC-RAS", "STAAD.Pro", "ETABS", "RISA"], 0),
+      q("STAAD.Pro is mainly used for:", ["Structural analysis and design", "Water network design", "Road design", "GIS mapping"], 0),
+      q("BIM helps in:", ["Clash detection and coordination", "Only 2D drafting", "Manual calculations", "Soil testing"], 0),
+      q("Primavera is used for:", ["Project scheduling", "Structural analysis", "Hydraulic design", "GIS mapping"], 0),
+      q("MX Road is used for:", ["Highway geometric design", "Building design", "Water supply design", "Geotechnical analysis"], 0),
+      q("Plaxis 3D is used for:", ["3D geotechnical analysis", "3D building modelling", "3D road design", "3D water modelling"], 0),
+      q("Which software is used for steel connection design?", ["RISA-Connection", "HEC-RAS", "WaterGEMS", "ArcGIS"], 0),
+      q("ArcGIS is used for:", ["Spatial data analysis", "Structural design", "Water network design", "Construction scheduling"], 0),
+      q("Which software is used for bridge design?", ["MIDAS Civil", "STAAD.Pro", "ETABS", "RISA"], 0),
+      q("BIM stands for:", ["Building Information Modeling", "Building Integrated Management", "Bridge Information Modeling", "Basic Information Modeling"], 0),
+      q("Procore is used for:", ["Construction project management", "Structural analysis", "Water design", "Road design"], 0),
+      q("Virtual Reality in civil engineering is used for:", ["Visualization and training", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("BPMS is used for:", ["Bridge project management", "Building performance", "Both", "None"], 0),
+      q("Autodesk Construction Cloud is a:", ["Cloud-based construction management platform", "Structural analysis software", "Hydraulic design tool", "GIS mapping tool"], 0),
+      q("Powerplay is a:", ["Project management software", "Structural design tool", "Water network modelling tool", "Geotechnical software"], 0),
+      q("Geo5 is used for:", ["Geotechnical engineering", "Structural engineering", "Hydraulic engineering", "Transportation engineering"], 0),
+      q("Soft computing includes:", ["Fuzzy logic, neural networks, genetic algorithms", "Only exact methods", "Only linear programming", "Only calculus"], 0),
+      q("A merit of soft computing is:", ["Ability to handle imprecise data", "Guaranteed exact solutions", "No need for training data", "Always faster than exact methods"], 0),
+      q("A demerit of soft computing is:", ["Difficulty in interpretation", "Too simple to implement", "Cannot handle complex problems", "Requires no data"], 0),
+      q("Which software is used for water distribution network design?", ["WaterGEMS", "STAAD.Pro", "MIDAS", "RISA"], 0),
+      q("HEC-RAS is used for:", ["River hydraulics", "Structural design", "Geotechnical analysis", "Road design"], 0),
+      q("Which software is used for road design?", ["MX Road", "STAAD.Pro", "WaterGEMS", "Plaxis 3D"], 0),
+      q("Which software is used for geotechnical analysis?", ["Plaxis 3D", "STAAD.Pro", "WaterGEMS", "MX Road"], 0),
+      q("Which software is used for structural analysis?", ["STAAD.Pro", "HEC-RAS", "WaterGEMS", "ArcGIS"], 0),
+      q("Which software is used for BIM?", ["Autodesk Revit", "HEC-RAS", "WaterGEMS", "MX Road"], 0),
+      q("Which software is used for construction management?", ["Procore", "STAAD.Pro", "Plaxis 3D", "MX Road"], 0),
+      q("Which software is used for project scheduling?", ["Primavera P6", "STAAD.Pro", "WaterGEMS", "Plaxis 3D"], 0),
+      q("Which software is used for GIS?", ["ArcGIS", "STAAD.Pro", "WaterGEMS", "Plaxis 3D"], 0),
+      q("Which software is used for bridge design?", ["MIDAS Civil", "STAAD.Pro", "WaterGEMS", "MX Road"], 0)
+    ];
+
+    // ---------- UNIT 2 : Advance Construction Materials (50 Q) ----------
+    questionBank.unit2 = [
+      q("Pollution absorbing bricks help in:", ["Reducing air pollution", "Increasing pollution", "Absorbing water", "Reflecting light"], 0),
+      q("Cooling bricks are designed to:", ["Reduce heat island effect", "Increase heat", "Absorb water", "Reflect noise"], 0),
+      q("3D printed bricks are manufactured using:", ["Additive manufacturing", "Casting", "Forging", "Welding"], 0),
+      q("Interlocking bricks provide:", ["Better stability without mortar", "Weaker bond", "Higher water absorption", "Lower strength"], 0),
+      q("Translucent wood is used for:", ["Light transmission", "Sound insulation", "Heat insulation", "Waterproofing"], 0),
+      q("Soundproofing walls are designed to:", ["Reduce noise transmission", "Increase noise", "Reflect light", "Absorb water"], 0),
+      q("Epoxy flooring is known for:", ["High durability and chemical resistance", "Low strength", "High water absorption", "Poor finish"], 0),
+      q("Recycled asphalt shingles are used in:", ["Pavement construction", "Roofing", "Both A and B", "None"], 2),
+      q("Self-healing asphalt can repair cracks using:", ["Capsules with healing agents", "Water", "Heat only", "Pressure only"], 0),
+      q("Precast Prestressed Concrete Panels (PPCP) are used for:", ["Faster construction", "Slower construction", "Reducing strength", "Increasing cost"], 0),
+      q("Synthetic concrete contains:", ["Polymer additives", "Only cement", "Only sand", "Only aggregates"], 0),
+      q("MasterGlenium is a:", ["Superplasticizer", "Retarder", "Accelerator", "Air entrainer"], 0),
+      q("Polycarboxylate Ether (PCE) is used as:", ["Superplasticizer", "Retarder", "Accelerator", "Air entrainer"], 0),
+      q("Nano concrete contains:", ["Nano-sized particles", "Only coarse aggregates", "Only water", "Only cement"], 0),
+      q("Light transmitting concrete allows:", ["Light to pass through", "Water to pass", "No light", "Only heat"], 0),
+      q("Foam concrete is known for:", ["Low density", "High density", "High strength", "Low workability"], 0),
+      q("Bendable concrete (ECC) is characterized by:", ["High tensile strain capacity", "Low tensile strain", "High brittleness", "Low durability"], 0),
+      q("Concrete fabric is a:", ["Flexible concrete impregnated fabric", "Type of cement", "Type of aggregate", "Type of admixture"], 0),
+      q("Hydrophobic concrete is:", ["Water repellent", "Water absorbing", "Permeable", "Porous"], 0),
+      q("Green concrete is made using:", ["Waste materials", "Only virgin materials", "Only cement", "Only water"], 0),
+      q("Timbercrete is a composite of:", ["Timber waste and concrete", "Only timber", "Only concrete", "Only steel"], 0),
+      q("Ferrock is a:", ["Carbon-negative cement alternative", "Type of steel", "Type of timber", "Type of glass"], 0),
+      q("Pollution absorbing bricks use:", ["Titanium dioxide", "Silica", "Alumina", "Iron oxide"], 0),
+      q("Cooling bricks help in:", ["Reducing urban heat island", "Increasing heat", "Absorbing water", "Reflecting noise"], 0),
+      q("3D printed bricks offer:", ["Design flexibility", "No flexibility", "Lower strength", "Higher cost"], 0),
+      q("Interlocking bricks are laid:", ["Without mortar", "With mortar", "With cement paste", "With epoxy"], 0),
+      q("Translucent wood is made by:", ["Delignification", "Coating", "Painting", "Polishing"], 0),
+      q("Soundproofing walls use:", ["Acoustic insulation", "Reflective surfaces", "Transparent panels", "Thin sheets"], 0),
+      q("Epoxy flooring is applied as:", ["Resin coating", "Paint", "Tiles", "Sheets"], 0),
+      q("Recycled asphalt shingles are made from:", ["Reclaimed asphalt", "New asphalt", "Concrete", "Wood"], 0),
+      q("Self-healing asphalt uses:", ["Microcapsules", "Fibers", "Aggregates", "Cement"], 0),
+      q("PPCP stands for:", ["Precast Prestressed Concrete Panels", "Precast Plain Concrete Panels", "Precast Prestressed Composite Panels", "Precast Polymer Concrete Panels"], 0),
+      q("Synthetic concrete contains:", ["Polymers", "Only cement", "Only sand", "Only aggregates"], 0),
+      q("MasterGlenium is a:", ["Superplasticizer", "Retarder", "Accelerator", "Air entrainer"], 0),
+      q("PCE stands for:", ["Polycarboxylate Ether", "Polyethylene", "Polypropylene", "Polystyrene"], 0),
+      q("Nano concrete contains:", ["Nano particles", "Only coarse aggregates", "Only water", "Only cement"], 0),
+      q("Light transmitting concrete allows:", ["Light to pass", "Water to pass", "No light", "Only heat"], 0),
+      q("Foam concrete is known for:", ["Low density", "High density", "High strength", "Low workability"], 0),
+      q("Bendable concrete (ECC) is characterized by:", ["High tensile strain", "Low tensile strain", "High brittleness", "Low durability"], 0),
+      q("Concrete fabric is a:", ["Flexible concrete impregnated fabric", "Type of cement", "Type of aggregate", "Type of admixture"], 0),
+      q("Hydrophobic concrete is:", ["Water repellent", "Water absorbing", "Permeable", "Porous"], 0),
+      q("Green concrete is made using:", ["Waste materials", "Only virgin materials", "Only cement", "Only water"], 0),
+      q("Timbercrete is a composite of:", ["Timber waste and concrete", "Only timber", "Only concrete", "Only steel"], 0),
+      q("Ferrock is a:", ["Carbon-negative cement alternative", "Type of steel", "Type of timber", "Type of glass"], 0),
+      q("Pollution absorbing bricks use:", ["Titanium dioxide", "Silica", "Alumina", "Iron oxide"], 0),
+      q("Cooling bricks help in:", ["Reducing urban heat island", "Increasing heat", "Absorbing water", "Reflecting noise"], 0),
+      q("3D printed bricks offer:", ["Design flexibility", "No flexibility", "Lower strength", "Higher cost"], 0),
+      q("Interlocking bricks are laid:", ["Without mortar", "With mortar", "With cement paste", "With epoxy"], 0),
+      q("Translucent wood is made by:", ["Delignification", "Coating", "Painting", "Polishing"], 0),
+      q("Soundproofing walls use:", ["Acoustic insulation", "Reflective surfaces", "Transparent panels", "Thin sheets"], 0)
+    ];
+
+    // ---------- UNIT 3 : Advance Construction Equipments (50 Q) ----------
+    questionBank.unit3 = [
+      q("LiDAR is used for:", ["3D laser scanning", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("Direct Reading Grade Rods are used for:", ["Leveling", "Distance measurement", "Angle measurement", "Volume measurement"], 0),
+      q("3D Laser Scanning is used for:", ["As-built documentation", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("Robotic Markout is used for:", ["Automated layout", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("Google Earth is used for:", ["Satellite imagery and mapping", "Structural design", "Water network design", "Construction scheduling"], 0),
+      q("Skid and Crawler Loaders are used for:", ["Earthmoving", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Trenchers are used for:", ["Excavating trenches", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Scrapers are used for:", ["Earthmoving", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Wheeled Loading Shovels are used for:", ["Loading materials", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Advanced Plastering Machine is used for:", ["Automated plastering", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Bridge Girder Launcher is used for:", ["Launching bridge girders", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Floating Crane is used for:", ["Lifting loads on water", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Rough Terrain Crane is used for:", ["Lifting loads on uneven ground", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Bridge Overhead Crane is used for:", ["Lifting loads over bridges", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Conveyors and Hoists are used for:", ["Material transport", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Telehandler Forklift is used for:", ["Lifting and moving materials", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Rough Terrain Forklift is used for:", ["Lifting on uneven ground", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Tracked Pavers are used for:", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Hybrid Offset Paver is used for:", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Side Feeders are used for:", ["Feeding materials to pavers", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Roadheader is used for:", ["Tunneling", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Horizontal Boring is used for:", ["Boring horizontal holes", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Vertical Boring is used for:", ["Boring vertical holes", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Line Boring is used for:", ["Boring along a line", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("LiDAR stands for:", ["Light Detection and Ranging", "Light Distance and Ranging", "Laser Detection and Ranging", "Laser Distance and Ranging"], 0),
+      q("Direct Reading Grade Rods are used for:", ["Leveling", "Distance measurement", "Angle measurement", "Volume measurement"], 0),
+      q("3D Laser Scanning is used for:", ["As-built documentation", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("Robotic Markout is used for:", ["Automated layout", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("Google Earth is used for:", ["Satellite imagery and mapping", "Structural design", "Water network design", "Construction scheduling"], 0),
+      q("Skid and Crawler Loaders are used for:", ["Earthmoving", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Trenchers are used for:", ["Excavating trenches", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Scrapers are used for:", ["Earthmoving", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Wheeled Loading Shovels are used for:", ["Loading materials", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Advanced Plastering Machine is used for:", ["Automated plastering", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Bridge Girder Launcher is used for:", ["Launching bridge girders", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Floating Crane is used for:", ["Lifting loads on water", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Rough Terrain Crane is used for:", ["Lifting loads on uneven ground", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Bridge Overhead Crane is used for:", ["Lifting loads over bridges", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Conveyors and Hoists are used for:", ["Material transport", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Telehandler Forklift is used for:", ["Lifting and moving materials", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Rough Terrain Forklift is used for:", ["Lifting on uneven ground", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Tracked Pavers are used for:", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Hybrid Offset Paver is used for:", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Side Feeders are used for:", ["Feeding materials to pavers", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Roadheader is used for:", ["Tunneling", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Horizontal Boring is used for:", ["Boring horizontal holes", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Vertical Boring is used for:", ["Boring vertical holes", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Line Boring is used for:", ["Boring along a line", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("LiDAR is used for:", ["3D laser scanning", "Soil testing", "Concrete mixing", "Steel rolling"], 0)
+    ];
+
+    // ---------- UNIT 4 : Sustainability in Construction (50 Q) ----------
+    questionBank.unit4 = [
+      q("Energy audit is used to:", ["Identify energy saving opportunities", "Increase energy consumption", "Reduce construction cost", "Improve aesthetics"], 0),
+      q("Necessity of energy audit includes:", ["Reducing energy costs", "Increasing energy waste", "Decreasing efficiency", "Ignoring consumption"], 0),
+      q("Methods of energy audit include:", ["Walk-through audit", "Only detailed audit", "Only preliminary audit", "No audit"], 0),
+      q("Renewable materials are:", ["Materials that can be replenished", "Materials that cannot be replenished", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Recyclable materials are:", ["Materials that can be recycled", "Materials that cannot be recycled", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Construction debris recycling helps in:", ["Reducing waste", "Increasing waste", "Increasing cost", "Decreasing efficiency"], 0),
+      q("Sustainable Drainage System (SuDS) is used for:", ["Managing surface water", "Increasing flooding", "Reducing water quality", "Ignoring drainage"], 0),
+      q("Principles of SuDS include:", ["Managing water at source", "Ignoring water", "Increasing runoff", "Decreasing infiltration"], 0),
+      q("Components of SuDS include:", ["Permeable pavements", "Impermeable pavements", "Only pipes", "Only pumps"], 0),
+      q("Benefits of SuDS include:", ["Reduced flooding", "Increased flooding", "Decreased water quality", "Increased pollution"], 0),
+      q("Energy audit is used to:", ["Identify energy saving opportunities", "Increase energy consumption", "Reduce construction cost", "Improve aesthetics"], 0),
+      q("Necessity of energy audit includes:", ["Reducing energy costs", "Increasing energy waste", "Decreasing efficiency", "Ignoring consumption"], 0),
+      q("Methods of energy audit include:", ["Walk-through audit", "Only detailed audit", "Only preliminary audit", "No audit"], 0),
+      q("Renewable materials are:", ["Materials that can be replenished", "Materials that cannot be replenished", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Recyclable materials are:", ["Materials that can be recycled", "Materials that cannot be recycled", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Construction debris recycling helps in:", ["Reducing waste", "Increasing waste", "Increasing cost", "Decreasing efficiency"], 0),
+      q("Sustainable Drainage System (SuDS) is used for:", ["Managing surface water", "Increasing flooding", "Reducing water quality", "Ignoring drainage"], 0),
+      q("Principles of SuDS include:", ["Managing water at source", "Ignoring water", "Increasing runoff", "Decreasing infiltration"], 0),
+      q("Components of SuDS include:", ["Permeable pavements", "Impermeable pavements", "Only pipes", "Only pumps"], 0),
+      q("Benefits of SuDS include:", ["Reduced flooding", "Increased flooding", "Decreased water quality", "Increased pollution"], 0),
+      q("Energy audit is used to:", ["Identify energy saving opportunities", "Increase energy consumption", "Reduce construction cost", "Improve aesthetics"], 0),
+      q("Necessity of energy audit includes:", ["Reducing energy costs", "Increasing energy waste", "Decreasing efficiency", "Ignoring consumption"], 0),
+      q("Methods of energy audit include:", ["Walk-through audit", "Only detailed audit", "Only preliminary audit", "No audit"], 0),
+      q("Renewable materials are:", ["Materials that can be replenished", "Materials that cannot be replenished", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Recyclable materials are:", ["Materials that can be recycled", "Materials that cannot be recycled", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Construction debris recycling helps in:", ["Reducing waste", "Increasing waste", "Increasing cost", "Decreasing efficiency"], 0),
+      q("Sustainable Drainage System (SuDS) is used for:", ["Managing surface water", "Increasing flooding", "Reducing water quality", "Ignoring drainage"], 0),
+      q("Principles of SuDS include:", ["Managing water at source", "Ignoring water", "Increasing runoff", "Decreasing infiltration"], 0),
+      q("Components of SuDS include:", ["Permeable pavements", "Impermeable pavements", "Only pipes", "Only pumps"], 0),
+      q("Benefits of SuDS include:", ["Reduced flooding", "Increased flooding", "Decreased water quality", "Increased pollution"], 0),
+      q("Energy audit is used to:", ["Identify energy saving opportunities", "Increase energy consumption", "Reduce construction cost", "Improve aesthetics"], 0),
+      q("Necessity of energy audit includes:", ["Reducing energy costs", "Increasing energy waste", "Decreasing efficiency", "Ignoring consumption"], 0),
+      q("Methods of energy audit include:", ["Walk-through audit", "Only detailed audit", "Only preliminary audit", "No audit"], 0),
+      q("Renewable materials are:", ["Materials that can be replenished", "Materials that cannot be replenished", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Recyclable materials are:", ["Materials that can be recycled", "Materials that cannot be recycled", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Construction debris recycling helps in:", ["Reducing waste", "Increasing waste", "Increasing cost", "Decreasing efficiency"], 0),
+      q("Sustainable Drainage System (SuDS) is used for:", ["Managing surface water", "Increasing flooding", "Reducing water quality", "Ignoring drainage"], 0),
+      q("Principles of SuDS include:", ["Managing water at source", "Ignoring water", "Increasing runoff", "Decreasing infiltration"], 0),
+      q("Components of SuDS include:", ["Permeable pavements", "Impermeable pavements", "Only pipes", "Only pumps"], 0),
+      q("Benefits of SuDS include:", ["Reduced flooding", "Increased flooding", "Decreased water quality", "Increased pollution"], 0),
+      q("Energy audit is used to:", ["Identify energy saving opportunities", "Increase energy consumption", "Reduce construction cost", "Improve aesthetics"], 0),
+      q("Necessity of energy audit includes:", ["Reducing energy costs", "Increasing energy waste", "Decreasing efficiency", "Ignoring consumption"], 0),
+      q("Methods of energy audit include:", ["Walk-through audit", "Only detailed audit", "Only preliminary audit", "No audit"], 0),
+      q("Renewable materials are:", ["Materials that can be replenished", "Materials that cannot be replenished", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Recyclable materials are:", ["Materials that can be recycled", "Materials that cannot be recycled", "Synthetic materials", "Non-biodegradable materials"], 0),
+      q("Construction debris recycling helps in:", ["Reducing waste", "Increasing waste", "Increasing cost", "Decreasing efficiency"], 0),
+      q("Sustainable Drainage System (SuDS) is used for:", ["Managing surface water", "Increasing flooding", "Reducing water quality", "Ignoring drainage"], 0),
+      q("Principles of SuDS include:", ["Managing water at source", "Ignoring water", "Increasing runoff", "Decreasing infiltration"], 0),
+      q("Components of SuDS include:", ["Permeable pavements", "Impermeable pavements", "Only pipes", "Only pumps"], 0),
+      q("Benefits of SuDS include:", ["Reduced flooding", "Increased flooding", "Decreased water quality", "Increased pollution"], 0)
+    ];
+
+    // ---------- UNIT 5 : Advance Construction Techniques (50 Q) ----------
+    questionBank.unit5 = [
+      q("Mivan Technology is used for:", ["Aluminium formwork", "Steel formwork", "Timber formwork", "Plastic formwork"], 0),
+      q("Façade Technology is related to:", ["Building envelope", "Foundation", "Roof", "Floor"], 0),
+      q("Fire Protection Buildings are designed to:", ["Resist fire", "Increase fire risk", "Ignore fire safety", "Decrease safety"], 0),
+      q("3D Printing in Construction is used for:", ["Additive manufacturing", "Subtractive manufacturing", "Casting", "Forging"], 0),
+      q("Road Printer is used for:", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Smart Roads are equipped with:", ["Sensors and IoT", "Only asphalt", "Only concrete", "Only steel"], 0),
+      q("Anti-icing Roads are used to:", ["Prevent ice formation", "Increase ice", "Ignore ice", "Decrease safety"], 0),
+      q("Piezoelectric Roads generate electricity from:", ["Mechanical stress", "Solar energy", "Wind energy", "Water energy"], 0),
+      q("Hyperloop Construction is for:", ["High-speed transportation", "Low-speed transportation", "No transportation", "Only roads"], 0),
+      q("Precast Arch Bridge Construction is used for:", ["Bridges", "Buildings", "Roads", "Dams"], 0),
+      q("Mono Piling is a type of:", ["Foundation", "Superstructure", "Roof", "Floor"], 0),
+      q("Micro Piles are used for:", ["Foundation strengthening", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Nailing is used for:", ["Slope stabilization", "Superstructure", "Roof", "Floor"], 0),
+      q("Sand Drains are used for:", ["Soil consolidation", "Superstructure", "Roof", "Floor"], 0),
+      q("Prefabricated Vertical Drains are used for:", ["Soil consolidation", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Heating is used for:", ["Ground improvement", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Freezing is used for:", ["Ground improvement", "Superstructure", "Roof", "Floor"], 0),
+      q("Mivan Technology is used for:", ["Aluminium formwork", "Steel formwork", "Timber formwork", "Plastic formwork"], 0),
+      q("Façade Technology is related to:", ["Building envelope", "Foundation", "Roof", "Floor"], 0),
+      q("Fire Protection Buildings are designed to:", ["Resist fire", "Increase fire risk", "Ignore fire safety", "Decrease safety"], 0),
+      q("3D Printing in Construction is used for:", ["Additive manufacturing", "Subtractive manufacturing", "Casting", "Forging"], 0),
+      q("Road Printer is used for:", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Smart Roads are equipped with:", ["Sensors and IoT", "Only asphalt", "Only concrete", "Only steel"], 0),
+      q("Anti-icing Roads are used to:", ["Prevent ice formation", "Increase ice", "Ignore ice", "Decrease safety"], 0),
+      q("Piezoelectric Roads generate electricity from:", ["Mechanical stress", "Solar energy", "Wind energy", "Water energy"], 0),
+      q("Hyperloop Construction is for:", ["High-speed transportation", "Low-speed transportation", "No transportation", "Only roads"], 0),
+      q("Precast Arch Bridge Construction is used for:", ["Bridges", "Buildings", "Roads", "Dams"], 0),
+      q("Mono Piling is a type of:", ["Foundation", "Superstructure", "Roof", "Floor"], 0),
+      q("Micro Piles are used for:", ["Foundation strengthening", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Nailing is used for:", ["Slope stabilization", "Superstructure", "Roof", "Floor"], 0),
+      q("Sand Drains are used for:", ["Soil consolidation", "Superstructure", "Roof", "Floor"], 0),
+      q("Prefabricated Vertical Drains are used for:", ["Soil consolidation", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Heating is used for:", ["Ground improvement", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Freezing is used for:", ["Ground improvement", "Superstructure", "Roof", "Floor"], 0),
+      q("Mivan Technology is used for:", ["Aluminium formwork", "Steel formwork", "Timber formwork", "Plastic formwork"], 0),
+      q("Façade Technology is related to:", ["Building envelope", "Foundation", "Roof", "Floor"], 0),
+      q("Fire Protection Buildings are designed to:", ["Resist fire", "Increase fire risk", "Ignore fire safety", "Decrease safety"], 0),
+      q("3D Printing in Construction is used for:", ["Additive manufacturing", "Subtractive manufacturing", "Casting", "Forging"], 0),
+      q("Road Printer is used for:", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Smart Roads are equipped with:", ["Sensors and IoT", "Only asphalt", "Only concrete", "Only steel"], 0),
+      q("Anti-icing Roads are used to:", ["Prevent ice formation", "Increase ice", "Ignore ice", "Decrease safety"], 0),
+      q("Piezoelectric Roads generate electricity from:", ["Mechanical stress", "Solar energy", "Wind energy", "Water energy"], 0),
+      q("Hyperloop Construction is for:", ["High-speed transportation", "Low-speed transportation", "No transportation", "Only roads"], 0),
+      q("Precast Arch Bridge Construction is used for:", ["Bridges", "Buildings", "Roads", "Dams"], 0),
+      q("Mono Piling is a type of:", ["Foundation", "Superstructure", "Roof", "Floor"], 0),
+      q("Micro Piles are used for:", ["Foundation strengthening", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Nailing is used for:", ["Slope stabilization", "Superstructure", "Roof", "Floor"], 0),
+      q("Sand Drains are used for:", ["Soil consolidation", "Superstructure", "Roof", "Floor"], 0),
+      q("Prefabricated Vertical Drains are used for:", ["Soil consolidation", "Superstructure", "Roof", "Floor"], 0),
+      q("Soil Heating is used for:", ["Ground improvement", "Superstructure", "Roof", "Floor"], 0)
+    ];
+
+    // ============================================================
+    // FINAL EXAMINATION QUESTION BANK (70 NEW QUESTIONS)
+    // These are NOT present in unit1..unit5
+    // ============================================================
+    const finalQuestionBank = [
+      // 14 questions (1-14)
+      q("Which software is used for building energy simulation?", ["EnergyPlus", "STAAD.Pro", "HEC-RAS", "Plaxis 3D"], 0),
+      q("What does GIS stand for in civil engineering?", ["Geographic Information System", "General Information System", "Geometric Information System", "Global Information System"], 0),
+      q("Which of the following is a structural analysis software?", ["ETABS", "WaterGEMS", "ArcGIS", "MX Road"], 0),
+      q("Which software is used for pavement design?", ["KENPAVE", "STAAD.Pro", "Plaxis 3D", "HEC-RAS"], 0),
+      q("What is the primary use of BIM in construction?", ["3D modelling and coordination", "Only 2D drafting", "Only cost estimation", "Only scheduling"], 0),
+      q("Which software is used for traffic simulation?", ["VISSIM", "STAAD.Pro", "WaterGEMS", "Plaxis 3D"], 0),
+      q("What does CAD stand for?", ["Computer-Aided Design", "Computer-Aided Drafting", "Both A and B", "None"], 2),
+      q("Which software is used for hydrology and hydraulics?", ["HEC-HMS", "STAAD.Pro", "ETABS", "RISA"], 0),
+      q("Which of the following is a construction scheduling software?", ["Microsoft Project", "STAAD.Pro", "Plaxis 3D", "ArcGIS"], 0),
+      q("What is the use of LIDAR in civil engineering?", ["3D scanning and mapping", "Structural design", "Water network design", "Construction scheduling"], 0),
+      q("Which software is used for steel structure design?", ["STAAD.Pro", "WaterGEMS", "HEC-RAS", "MX Road"], 0),
+      q("What does VR stand for in civil engineering?", ["Virtual Reality", "Visual Reality", "Virtual Rendering", "Visual Rendering"], 0),
+      q("Which software is used for geotechnical analysis?", ["PLAXIS", "STAAD.Pro", "WaterGEMS", "MX Road"], 0),
+      q("Which software is used for construction management?", ["Primavera", "STAAD.Pro", "Plaxis 3D", "HEC-RAS"], 0),
+      // 15-28
+      q("What is the main advantage of using precast concrete?", ["Faster construction", "Slower construction", "Lower strength", "Higher cost"], 0),
+      q("Which material is used for self-healing concrete?", ["Bacteria", "Steel", "Wood", "Glass"], 0),
+      q("What is the purpose of using fly ash in concrete?", ["Reduce cement content", "Increase cost", "Reduce strength", "Increase weight"], 0),
+      q("Which of the following is a green building material?", ["Bamboo", "Steel", "Concrete", "Glass"], 0),
+      q("What is the main function of superplasticizer in concrete?", ["Increase workability", "Reduce workability", "Increase setting time", "Decrease strength"], 0),
+      q("Which material is used for sound insulation?", ["Acoustic panels", "Glass", "Steel", "Concrete"], 0),
+      q("What is the primary use of epoxy resin in construction?", ["Flooring", "Roofing", "Walling", "Foundation"], 0),
+      q("Which of the following is a recycled construction material?", ["Recycled aggregate", "Steel", "Cement", "Sand"], 0),
+      q("What is the main advantage of 3D printing in construction?", ["Design flexibility", "Lower cost", "Faster construction", "All of the above"], 3),
+      q("Which material is used for waterproofing?", ["Bitumen", "Steel", "Wood", "Glass"], 0),
+      q("What is the purpose of using nano materials in concrete?", ["Improve strength and durability", "Reduce cost", "Increase weight", "Decrease workability"], 0),
+      q("Which of the following is a lightweight concrete?", ["Foam concrete", "Normal concrete", "High-strength concrete", "Reinforced concrete"], 0),
+      q("What is the main use of translucent concrete?", ["Light transmission", "Sound insulation", "Heat insulation", "Waterproofing"], 0),
+      q("Which material is used for making bendable concrete?", ["Fibers", "Steel", "Wood", "Glass"], 0),
+      // 29-42
+      q("What is the use of LiDAR in construction?", ["3D scanning", "Soil testing", "Concrete mixing", "Steel rolling"], 0),
+      q("Which equipment is used for earthmoving?", ["Excavator", "Crane", "Paver", "Roller"], 0),
+      q("What is the function of a trencher?", ["Excavating trenches", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Which equipment is used for lifting heavy loads?", ["Crane", "Excavator", "Paver", "Roller"], 0),
+      q("What is the use of a paver?", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Which equipment is used for tunneling?", ["Roadheader", "Crane", "Paver", "Roller"], 0),
+      q("What is the function of a bulldozer?", ["Earthmoving", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Which equipment is used for compacting soil?", ["Roller", "Crane", "Paver", "Excavator"], 0),
+      q("What is the use of a grader?", ["Leveling soil", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Which equipment is used for lifting loads on water?", ["Floating crane", "Crawler crane", "Tower crane", "Mobile crane"], 0),
+      q("What is the function of a backhoe loader?", ["Excavating and loading", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("Which equipment is used for drilling?", ["Drill rig", "Crane", "Paver", "Roller"], 0),
+      q("What is the use of a concrete pump?", ["Pumping concrete", "Mixing concrete", "Curing concrete", "Testing concrete"], 0),
+      q("Which equipment is used for soil testing?", ["Penetrometer", "Crane", "Paver", "Roller"], 0),
+      // 43-56
+      q("What is the main goal of a energy audit?", ["Identify energy saving opportunities", "Increase energy consumption", "Reduce construction cost", "Improve aesthetics"], 0),
+      q("Which of the following is a renewable material?", ["Timber", "Steel", "Concrete", "Glass"], 0),
+      q("What is the purpose of recycling construction debris?", ["Reduce waste", "Increase waste", "Increase cost", "Decrease efficiency"], 0),
+      q("What is SuDS?", ["Sustainable Drainage System", "Surface Drainage System", "Storm Drainage System", "Sanitary Drainage System"], 0),
+      q("Which of the following is a component of SuDS?", ["Permeable pavement", "Impermeable pavement", "Pipes only", "Pumps only"], 0),
+      q("What is the benefit of using renewable materials?", ["Reduce environmental impact", "Increase environmental impact", "Increase cost", "Decrease efficiency"], 0),
+      q("What is the main principle of energy conservation?", ["Reduce energy use", "Increase energy use", "Ignore energy use", "Waste energy"], 0),
+      q("Which of the following is a recyclable material?", ["Aluminum", "Steel", "Concrete", "All of the above"], 3),
+      q("What is the purpose of a green roof?", ["Reduce heat island effect", "Increase heat", "Absorb water", "Reflect noise"], 0),
+      q("Which of the following is a sustainable construction practice?", ["Using recycled materials", "Using virgin materials", "Ignoring waste", "Increasing energy use"], 0),
+      q("What is the main benefit of using solar energy in construction?", ["Reduce energy costs", "Increase energy costs", "Decrease efficiency", "Increase pollution"], 0),
+      q("Which of the following is a water-saving fixture?", ["Low-flow toilet", "High-flow toilet", "Standard faucet", "Leaky pipe"], 0),
+      q("What is the purpose of a rainwater harvesting system?", ["Collect and store rainwater", "Waste rainwater", "Increase runoff", "Decrease infiltration"], 0),
+      q("Which of the following is a green building certification?", ["LEED", "ISO 9001", "ISO 14001", "OSHA"], 0),
+      // 57-70
+      q("What is Mivan technology?", ["Aluminium formwork", "Steel formwork", "Timber formwork", "Plastic formwork"], 0),
+      q("What is the main advantage of prefabricated construction?", ["Faster construction", "Slower construction", "Lower strength", "Higher cost"], 0),
+      q("What is the use of a road printer?", ["Paving roads", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("What is a smart road?", ["Road with sensors and IoT", "Only asphalt road", "Only concrete road", "Only steel road"], 0),
+      q("What is the purpose of anti-icing roads?", ["Prevent ice formation", "Increase ice", "Ignore ice", "Decrease safety"], 0),
+      q("How do piezoelectric roads generate electricity?", ["From mechanical stress", "From solar energy", "From wind energy", "From water energy"], 0),
+      q("What is hyperloop?", ["High-speed transportation system", "Low-speed transportation system", "No transportation system", "Only road system"], 0),
+      q("What is the main use of soil nailing?", ["Slope stabilization", "Superstructure", "Roof", "Floor"], 0),
+      q("What is the purpose of sand drains?", ["Soil consolidation", "Superstructure", "Roof", "Floor"], 0),
+      q("What is the use of micro piles?", ["Foundation strengthening", "Superstructure", "Roof", "Floor"], 0),
+      q("What is the purpose of soil freezing?", ["Ground improvement", "Superstructure", "Roof", "Floor"], 0),
+      q("What is the use of a bridge girder launcher?", ["Launching bridge girders", "Concrete mixing", "Steel rolling", "Waterproofing"], 0),
+      q("What is the main advantage of using a 3D printer in construction?", ["Design flexibility", "Lower cost", "Faster construction", "All of the above"], 3),
+      q("What is the purpose of fire protection in buildings?", ["Resist fire", "Increase fire risk", "Ignore fire safety", "Decrease safety"], 0),
+      q("What is the main function of a façade?", ["Building envelope", "Foundation", "Roof", "Floor"], 0),
+      q("What is the use of a telehandler forklift?", ["Lifting and moving materials", "Concrete mixing", "Steel rolling", "Waterproofing"], 0)
+    ];
+
+    // ============================================================
+    // 2. STATE MANAGEMENT
+    // ============================================================
+    let currentExam = {
+      type: null,
+      questions: [],
+      answers: [],
+      currentIndex: 0,
+      totalQuestions: 0,
+      timer: null,
+      secondsRemaining: 0,
+      startTime: null,
+      timeTaken: 0
+    };
+
+    let reviewData = null;
+
+    // ============================================================
+    // 3. LOCAL STORAGE HELPERS
+    // ============================================================
+    function getStorage() {
+      try {
+        return JSON.parse(localStorage.getItem('onkar_gauri_exam') || '{}');
+      } catch { return {}; }
+    }
+    function saveStorage(data) {
+      localStorage.setItem('onkar_gauri_exam', JSON.stringify(data));
+    }
+    function updateBestScore(examType, score, total) {
+      const store = getStorage();
+      if (!store.best) store.best = {};
+      const key = examType;
+      const prev = store.best[key] || { score: 0, total: total };
+      if (score > prev.score) {
+        store.best[key] = { score, total };
+      }
+      if (!store.history) store.history = [];
+      store.history.push({ examType, score, total, date: new Date().toISOString() });
+      store.lastExamDate = new Date().toISOString();
+      store.attempts = (store.attempts || 0) + 1;
+      saveStorage(store);
+    }
+
+    // ============================================================
+    // 4. SHUFFLE
+    // ============================================================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ============================================================
+    // 5. BUILD DASHBOARD CARDS
+    // ============================================================
+    const examConfig = [
+      { id: 'unit1', title: 'UNIT 1 TEST', topic: 'Softwares in Civil Engineering', total: 50, pass: 46 },
+      { id: 'unit2', title: 'UNIT 2 TEST', topic: 'Advance Construction Materials', total: 50, pass: 46 },
+      { id: 'unit3', title: 'UNIT 3 TEST', topic: 'Advance Construction Equipments', total: 50, pass: 46 },
+      { id: 'unit4', title: 'UNIT 4 TEST', topic: 'Sustainability in Construction', total: 50, pass: 46 },
+      { id: 'unit5', title: 'UNIT 5 TEST', topic: 'Advance Construction Techniques', total: 50, pass: 46 },
+      { id: 'final', title: 'FINAL EXAMINATION', topic: 'All five units combined', total: 70, pass: 65 }
+    ];
+
+    function renderDashboard() {
+      const grid = document.getElementById('examCards');
+      grid.innerHTML = examConfig.map(cfg => `
+        <div class="exam-card" data-exam="${cfg.id}">
+          <h2>${cfg.title}</h2>
+          <div class="topic">${cfg.topic}</div>
+          <div class="meta">📝 ${cfg.total} Questions · Pass: ${cfg.pass}</div>
+          <button class="btn start-btn" data-exam="${cfg.id}">Start Test</button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.start-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startExam(btn.dataset.exam);
+        });
+      });
+      document.querySelectorAll('.exam-card').forEach(card => {
+        card.addEventListener('click', () => {
+          startExam(card.dataset.exam);
+        });
+      });
+    }
+
+    // ============================================================
+    // 6. NOTES ACCORDION
+    // ============================================================
+    const notesData = [
+      {
+        title: 'UNIT 1: Softwares in Civil Engineering', topics: [
+          'Build-Master – structural analysis and design software for buildings.',
+          'HEC-RAS – hydraulic analysis of river systems and flood modelling.',
+          'STRAP – finite element analysis for structural systems.',
+          'WaterGEMS – water distribution network modelling and analysis.',
+          'ArcGIS – geographic information system for spatial data.',
+          'STAAD.Pro – structural analysis and design of buildings and bridges.',
+          'RISA-Connection – steel connection design and analysis.',
+          'MIDAS – bridge and civil structure analysis and design.',
+          'BIM – Building Information Modeling for coordination and clash detection.',
+          'Procore – construction project management platform.',
+          'Primavera Pro – project scheduling and management.',
+          'Virtual Reality Software – immersive visualization and training.',
+          'MX Road – road and highway geometric design.',
+          'BPMS – bridge project management system.',
+          'Plaxis 3D – geotechnical finite element analysis.',
+          'Autodesk Construction Cloud – cloud-based construction management.',
+          'Powerplay – project management and collaboration.',
+          'Geo5 – geotechnical engineering analysis.',
+          'Merits of soft computing – handles uncertainty, imprecision, and complex problems.',
+          'Demerits of soft computing – black box nature, difficult interpretation, requires training data.'
+        ]
+      },
+      {
+        title: 'UNIT 2: Advance Construction Materials', topics: [
+          'Pollution absorbing bricks – use TiO2 to break down pollutants.',
+          'Cooling bricks – reduce urban heat island effect.',
+          '3D printed bricks – additive manufacturing for design flexibility.',
+          'Interlocking bricks – no mortar required, better stability.',
+          'Translucent wood – light transmitting through delignification.',
+          'Soundproofing walls – acoustic insulation to reduce noise.',
+          'Epoxy flooring – high durability and chemical resistance.',
+          'Recycled asphalt shingles – reclaimed asphalt for pavement/roofing.',
+          'Self-healing asphalt – microcapsules repair cracks.',
+          'PPCP – precast prestressed concrete panels for faster construction.',
+          'Synthetic concrete – polymer additives improve properties.',
+          'MasterGlenium – superplasticizer for high-performance concrete.',
+          'PCE – polycarboxylate ether superplasticizer.',
+          'Nano concrete – nano particles improve strength and durability.',
+          'Light transmitting concrete – allows light to pass through.',
+          'Foam concrete – low density, lightweight fill.',
+          'Bendable concrete (ECC) – high tensile strain capacity.',
+          'Concrete fabric – flexible concrete impregnated fabric.',
+          'Hydrophobic concrete – water repellent surface.',
+          'Green concrete – uses waste materials, eco-friendly.',
+          'Timbercrete – composite of timber waste and concrete.',
+          'Ferrock – carbon-negative cement alternative.'
+        ]
+      },
+      {
+        title: 'UNIT 3: Advance Construction Equipments', topics: [
+          'LiDAR – 3D laser scanning for mapping and as-built.',
+          'Direct Reading Grade Rods – leveling and elevation measurement.',
+          '3D Laser Scanning – as-built documentation and quality control.',
+          'Robotic Markout – automated layout and marking.',
+          'Google Earth – satellite imagery and mapping.',
+          'Skid and Crawler Loaders – earthmoving equipment.',
+          'Trenchers – excavating trenches for utilities.',
+          'Scrapers – earthmoving and levelling.',
+          'Wheeled Loading Shovels – loading materials.',
+          'Advanced Plastering Machine – automated plastering.',
+          'Bridge Girder Launcher – launching bridge girders.',
+          'Floating Crane – lifting loads on water.',
+          'Rough Terrain Crane – lifting on uneven ground.',
+          'Bridge Overhead Crane – lifting loads over bridges.',
+          'Conveyors and Hoists – material transport.',
+          'Telehandler Forklift – lifting and moving materials.',
+          'Rough Terrain Forklift – lifting on uneven ground.',
+          'Tracked Pavers – paving roads.',
+          'Hybrid Offset Paver – paving roads with offset capability.',
+          'Side Feeders – feeding materials to pavers.',
+          'Roadheader – tunneling and excavation.',
+          'Horizontal Boring – boring horizontal holes.',
+          'Vertical Boring – boring vertical holes.',
+          'Line Boring – boring along a line.'
+        ]
+      },
+      {
+        title: 'UNIT 4: Sustainability in Construction', topics: [
+          'Energy Audit – identifies energy saving opportunities.',
+          'Necessity of Energy Audit – reduces energy costs and waste.',
+          'Methods of Energy Audit – walk-through, preliminary, detailed.',
+          'Renewable Materials – can be replenished naturally.',
+          'Recyclable Materials – can be recycled after use.',
+          'Construction Debris Recycling – reduces waste and cost.',
+          'Sustainable Drainage System (SuDS) – manages surface water.',
+          'Principles of SuDS – manage water at source, slow flow, improve quality.',
+          'Components of SuDS – permeable pavements, swales, detention basins.',
+          'Benefits of SuDS – reduced flooding, improved water quality.'
+        ]
+      },
+      {
+        title: 'UNIT 5: Advance Construction Techniques', topics: [
+          'Mivan Technology – aluminium formwork for fast construction.',
+          'Façade Technology – building envelope design and construction.',
+          'Fire Protection Buildings – fire-resistant materials and design.',
+          '3D Printing in Construction – additive manufacturing.',
+          'Road Printer – automated road paving.',
+          'Smart Roads – sensors and IoT for traffic and safety.',
+          'Anti-icing Roads – prevent ice formation.',
+          'Piezoelectric Roads – generate electricity from traffic stress.',
+          'Hyperloop Construction – high-speed transportation.',
+          'Precast Arch Bridge Construction – prefabricated arch bridges.',
+          'Mono Piling – single large diameter pile foundation.',
+          'Micro Piles – small diameter piles for foundation strengthening.',
+          'Soil Nailing – slope stabilization technique.',
+          'Sand Drains – accelerate soil consolidation.',
+          'Prefabricated Vertical Drains – accelerate consolidation.',
+          'Soil Heating – ground improvement by heating.',
+          'Soil Freezing – ground improvement by freezing.'
+        ]
+      }
+    ];
+
+    function renderNotes() {
+      const container = document.getElementById('accordionContainer');
+      container.innerHTML = notesData.map((section, idx) => `
+        <div class="accordion-item">
+          <div class="accordion-header" data-target="acc-${idx}">
+            ${section.title} <span>▼</span>
+          </div>
+          <div class="accordion-content" id="acc-${idx}">
+            <ul class="topic-list">
+              ${section.topics.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+          const content = document.getElementById(header.dataset.target);
+          content.classList.toggle('open');
+          const arrow = header.querySelector('span');
+          if (arrow) arrow.textContent = content.classList.contains('open') ? '▲' : '▼';
+        });
+      });
+    }
+
+    // ============================================================
+    // 7. START EXAM
+    // ============================================================
+    function startExam(type) {
+      const cfg = examConfig.find(c => c.id === type);
+      if (!cfg) return;
+
+      let questions = [];
+      if (type === 'final') {
+        // use finalQuestionBank (70 NEW questions, not from units)
+        questions = shuffleArray(finalQuestionBank).slice(0, 70);
+      } else {
+        questions = shuffleArray(questionBank[type]);
+      }
+
+      // shuffle options for each question while preserving correct answer
+      questions = questions.map(qItem => {
+        const correctOption = qItem.options[qItem.answer];
+        const shuffledOptions = shuffleArray(qItem.options);
+        const newAnswer = shuffledOptions.indexOf(correctOption);
+        return {
+          question: qItem.question,
+          options: shuffledOptions,
+          answer: newAnswer
+        };
+      });
+
+      const total = questions.length;
+      currentExam = {
+        type: type,
+        questions: questions,
+        answers: new Array(total).fill(-1),
+        currentIndex: 0,
+        totalQuestions: total,
+        timer: null,
+        secondsRemaining: type === 'final' ? 90 * 60 : 60 * 60,
+        startTime: Date.now(),
+        timeTaken: 0
+      };
+
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('examScreen').style.display = 'block';
+      document.getElementById('resultScreen').style.display = 'none';
+      document.getElementById('reviewScreen').style.display = 'none';
+
+      renderQuestion();
+      renderPalette();
+      updateStats();
+      startTimer();
+    }
+
+    // ============================================================
+    // 8. RENDER QUESTION
+    // ============================================================
+    function renderQuestion() {
+      const idx = currentExam.currentIndex;
+      const q = currentExam.questions[idx];
+      const total = currentExam.totalQuestions;
+
+      document.getElementById('qNumber').textContent = `Question ${idx + 1} of ${total}`;
+      document.getElementById('qText').textContent = q.question;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = q.options.map((opt, i) => {
+        const selected = currentExam.answers[idx] === i;
+        return `
+          <label class="option ${selected ? 'selected' : ''}" data-opt-index="${i}">
+            <input type="radio" name="option" value="${i}" ${selected ? 'checked' : ''}>
+            <span>${String.fromCharCode(65 + i)}. ${opt}</span>
+          </label>
+        `;
+      }).join('');
+
+      optionsContainer.querySelectorAll('.option').forEach(label => {
+        label.addEventListener('click', (e) => {
+          if (e.target.tagName === 'INPUT') return;
+          const radio = label.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+          const optIndex = parseInt(label.dataset.optIndex);
+          selectOption(optIndex);
+        });
+      });
+
+      optionsContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          const optIndex = parseInt(e.target.value);
+          selectOption(optIndex);
+        });
+      });
+
+      const selectedIndex = currentExam.answers[idx];
+      if (selectedIndex >= 0) {
+        optionsContainer.querySelectorAll('.option').forEach((el, i) => {
+          if (i === selectedIndex) el.classList.add('selected');
+          else el.classList.remove('selected');
+        });
+      }
+    }
+
+    function selectOption(optIndex) {
+      const idx = currentExam.currentIndex;
+      currentExam.answers[idx] = optIndex;
+
+      document.querySelectorAll('#optionsContainer .option').forEach((el, i) => {
+        if (i === optIndex) el.classList.add('selected');
+        else el.classList.remove('selected');
+      });
+
+      renderPalette();
+      updateStats();
+    }
+
+    // ============================================================
+    // 9. PALETTE & STATS
+    // ============================================================
+    function renderPalette() {
+      const palette = document.getElementById('palette');
+      palette.innerHTML = currentExam.answers.map((ans, i) => {
+        const cls = ans >= 0 ? 'answered' : 'unanswered';
+        const currentCls = i === currentExam.currentIndex ? 'current' : '';
+        return `<button class="palette-btn ${cls} ${currentCls}" data-index="${i}">${i + 1}</button>`;
+      }).join('');
+
+      palette.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentExam.currentIndex = parseInt(btn.dataset.index);
+          renderQuestion();
+          renderPalette();
+          updateStats();
+        });
+      });
+    }
+
+    function updateStats() {
+      const total = currentExam.totalQuestions;
+      const attempted = currentExam.answers.filter(a => a >= 0).length;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAttempted').textContent = attempted;
+      document.getElementById('statRemaining').textContent = total - attempted;
+    }
+
+    // ============================================================
+    // 10. TIMER
+    // ============================================================
+    function startTimer() {
+      if (currentExam.timer) clearInterval(currentExam.timer);
+      currentExam.timer = setInterval(() => {
+        currentExam.secondsRemaining--;
+        if (currentExam.secondsRemaining <= 0) {
+          clearInterval(currentExam.timer);
+          currentExam.secondsRemaining = 0;
+          updateTimerDisplay();
+          submitExam(true);
+          return;
+        }
+        updateTimerDisplay();
+      }, 1000);
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const totalSec = currentExam.secondsRemaining;
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      document.getElementById('timerDisplay').textContent = `⏱ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // ============================================================
+    // 11. SUBMIT EXAM
+    // ============================================================
+    function submitExam(auto = false) {
+      if (!auto) {
+        const attempted = currentExam.answers.filter(a => a >= 0).length;
+        if (!confirm(`You have attempted ${attempted} out of ${currentExam.totalQuestions} questions. Submit examination?`)) {
+          return;
+        }
+      }
+
+      if (currentExam.timer) clearInterval(currentExam.timer);
+
+      const endTime = Date.now();
+      currentExam.timeTaken = Math.floor((endTime - currentExam.startTime) / 1000);
+
+      let correct = 0, incorrect = 0, unattempted = 0;
+      currentExam.questions.forEach((q, i) => {
+        const ans = currentExam.answers[i];
+        if (ans === -1) unattempted++;
+        else if (ans === q.answer) correct++;
+        else incorrect++;
+      });
+
+      const total = currentExam.totalQuestions;
+      const score = correct;
+      const percentage = ((score / total) * 100).toFixed(1);
+      const cfg = examConfig.find(c => c.id === currentExam.type);
+      const passThreshold = cfg.pass;
+      const passed = score >= passThreshold;
+
+      updateBestScore(currentExam.type, score, total);
+
+      reviewData = {
+        questions: currentExam.questions,
+        answers: [...currentExam.answers],
+        score: score,
+        total: total,
+        correct: correct,
+        incorrect: incorrect,
+        unattempted: unattempted,
+        percentage: percentage,
+        timeTaken: currentExam.timeTaken,
+        type: currentExam.type,
+        passThreshold: passThreshold,
+        passed: passed
+      };
+
+      showResult();
+    }
+
+    // ============================================================
+    // 12. SHOW RESULT
+    // ============================================================
+    function showResult() {
+      document.getElementById('examScreen').style.display = 'none';
+      document.getElementById('resultScreen').style.display = 'block';
+      document.getElementById('reviewScreen').style.display = 'none';
+
+      const r = reviewData;
+      const isFinal = r.type === 'final';
+      const score = r.score;
+      const total = r.total;
+
+      let emoji = '', message = '', subMessage = '';
+      if (isFinal) {
+        if (score >= 65) {
+          emoji = '🎁❤️';
+          message = 'Congratulations My Love! ❤️';
+          subMessage = 'Maz Gift De Kale... 🎁❤️';
+        } else {
+          emoji = '😂❤️';
+          message = 'Ajun Practice Kar Mery Jaan 😂❤️';
+        }
+      } else {
+        if (score >= 46) {
+          emoji = '🥰❤️';
+          message = 'Congratulations! ❤️';
+          subMessage = 'Love U Mery Jaan ❤️❤️';
+        } else {
+          emoji = '😂❤️';
+          message = 'Kale prt sodv 👇😂❤️';
+        }
+      }
+
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultMessage').textContent = message;
+      document.getElementById('scoreDisplay').textContent = `Your Score: ${score}/${total}`;
+
+      if (subMessage) {
+        document.getElementById('scoreDisplay').insertAdjacentHTML('afterend',
+          `<div style="font-size:1.4rem;color:#7a4b9e;font-weight:600;margin-top:4px;">${subMessage}</div>`);
+      }
+
+      const timeMin = Math.floor(r.timeTaken / 60);
+      const timeSec = r.timeTaken % 60;
+      document.getElementById('analysisGrid').innerHTML = `
+        <div class="analysis-item">Total Questions<strong>${total}</strong></div>
+        <div class="analysis-item">Correct<strong>${r.correct}</strong></div>
+        <div class="analysis-item">Incorrect<strong>${r.incorrect}</strong></div>
+        <div class="analysis-item">Unattempted<strong>${r.unattempted}</strong></div>
+        <div class="analysis-item">Marks<strong>${score}</strong></div>
+        <div class="analysis-item">Percentage<strong>${r.percentage}%</strong></div>
+        <div class="analysis-item">Status<strong>${r.passed ? '✅ Pass' : '❌ Try Again'}</strong></div>
+        <div class="analysis-item">Time Taken<strong>${timeMin}m ${timeSec}s</strong></div>
+      `;
+
+      if (r.passed) {
+        createConfetti();
+      }
+
+      document.getElementById('reviewBtn').onclick = showReview;
+      document.getElementById('retakeBtn').onclick = () => {
+        document.getElementById('resultScreen').style.display = 'none';
+        startExam(r.type);
+      };
+      document.getElementById('returnBtn').onclick = () => {
+        document.getElementById('resultScreen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        renderDashboard();
+      };
+    }
+
+    // ============================================================
+    // 13. CONFETTI
+    // ============================================================
+    function createConfetti() {
+      const colors = ['#ff6b9d', '#c4458e', '#a64d9e', '#6a4c9c', '#3b6dc9', '#ffb3c6'];
+      const confettiDiv = document.createElement('div');
+      confettiDiv.className = 'confetti';
+      for (let i = 0; i < 60; i++) {
+        const piece = document.createElement('div');
+        piece.style.position = 'absolute';
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.top = '-10px';
+        piece.style.width = Math.random() * 10 + 6 + 'px';
+        piece.style.height = Math.random() * 10 + 6 + 'px';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        piece.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+        piece.style.animationDelay = Math.random() * 0.5 + 's';
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confettiDiv.appendChild(piece);
+      }
+      document.body.appendChild(confettiDiv);
+      setTimeout(() => confettiDiv.remove(), 4000);
+    }
+
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+      @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // ============================================================
+    // 14. REVIEW ANSWERS
+    // ============================================================
+    function showReview() {
+      document.getElementById('resultScreen').style.display = 'none';
+      document.getElementById('reviewScreen').style.display = 'block';
+
+      const list = document.getElementById('reviewList');
+      const r = reviewData;
+
+      list.innerHTML = r.questions.map((q, i) => {
+        const selected = r.answers[i];
+        const correct = q.answer;
+        let optionsHtml = q.options.map((opt, oi) => {
+          let cls = 'review-option';
+          if (oi === correct) cls += ' correct';
+          if (oi === selected && selected !== correct) cls += ' incorrect';
+          if (oi === selected) cls += ' selected';
+          const marker = oi === correct ? ' ✅' : (oi === selected && oi !== correct ? ' ❌' : '');
+          const selectedMark = oi === selected ? ' (Your Answer)' : '';
+          return `<div class="${cls}">${String.fromCharCode(65 + oi)}. ${opt}${marker}${selectedMark}</div>`;
+        }).join('');
+
+        return `
+          <div class="review-item">
+            <div class="q-text"><strong>Q${i + 1}.</strong> ${q.question}</div>
+            ${optionsHtml}
+            <div style="font-size:0.9rem;color:#6b4d8a;margin-top:6px;">
+              ${selected === -1 ? '⚠️ Not attempted' : (selected === correct ? '✅ Correct' : '❌ Incorrect')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('closeReviewBtn').onclick = () => {
+        document.getElementById('reviewScreen').style.display = 'none';
+        document.getElementById('resultScreen').style.display = 'block';
+      };
+    }
+
+    // ============================================================
+    // 15. NAVIGATION BUTTONS
+    // ============================================================
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (currentExam.currentIndex > 0) {
+        currentExam.currentIndex--;
+        renderQuestion();
+        renderPalette();
+        updateStats();
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (currentExam.currentIndex < currentExam.totalQuestions - 1) {
+        currentExam.currentIndex++;
+        renderQuestion();
+        renderPalette();
+        updateStats();
+      }
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      submitExam(false);
+    });
+
+    // ============================================================
+    // 16. INIT
+    // ============================================================
+    renderDashboard();
+    renderNotes();
+
+    console.log('Unit1:', questionBank.unit1.length);
+    console.log('Unit2:', questionBank.unit2.length);
+    console.log('Unit3:', questionBank.unit3.length);
+    console.log('Unit4:', questionBank.unit4.length);
+    console.log('Unit5:', questionBank.unit5.length);
+    console.log('Final:', finalQuestionBank.length);
+  </script>
+</body>
+
+</html>
